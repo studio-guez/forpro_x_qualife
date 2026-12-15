@@ -140,10 +140,9 @@
                   :hour="event.time"
                   :location="event.location"
                   :subtitle="event.title"
-                  :link_inscription="event.ticketing_url"
                   :link_resources="event.resource_type ? (event.resource_type === 'file' ? event.pdf?.url : event.files) : null"
                   :resource_type="event.resource_type"
-                  :is_complete="event.registration === 'true'"
+                  :is_complete="event.registration === 'false' && event.ticketing_url.length > 0"
                   :is_archives="true"
                 >
                   <div v-html="event.information"/>
