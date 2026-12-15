@@ -4,7 +4,7 @@
       <div class="v-index__top-bar">
         <div class="v-index__top-bar__wrap">
           <img class="v-index__top-bar__wrap__img"
-               :src="imgHeader" alt="Edition 2026">
+               :src="imgHeader" alt="Edition 2027">
         </div>
       </div>
 
