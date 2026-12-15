@@ -10,8 +10,8 @@ export default defineNuxtConfig({
   ssr: true,
 
   runtimeConfig: {
-    secret_API_AUTH_EMAIL: process.env.API_AUTH_EMAIL,
-    secret_API_AUTH_PASSWORD: process.env.API_AUTH_PASSWORD,
+    apiAuthEmail: process.env.API_AUTH_EMAIL,
+    apiAuthPassword: process.env.API_AUTH_PASSWORD,
     public: {
       apiUrl: process.env.NUXT_API_URL,
       apiPublicUrl: process.env.NUXT_API_PUBLIC_URL || process.env.NUXT_API_URL,
