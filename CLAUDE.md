@@ -59,7 +59,7 @@ Site-wide fields (intro, information blocks, header images) come from `site/blue
 ### Gotchas
 
 - KQL returns Kirby toggle fields as the strings `'true'` and `'false'`, not booleans. The `registration` toggle is `'false'` when an event is full ("Complet").
-- Both server routes read `config.apiAuthEmail` and `config.apiAuthPassword`, but `nuxt.config.ts` declares the keys as `secret_API_AUTH_EMAIL` and `secret_API_AUTH_PASSWORD`. As a result the Basic auth header is `undefined:undefined`. This works only because the CMS turns off auth (`kql.auth: false`, `api.basicAuth: false`). Fix the key names before enabling auth on the CMS.
+- Both server routes send `API_AUTH_EMAIL` and `API_AUTH_PASSWORD` as Basic auth, but the CMS currently ignores them (`kql.auth: false`, `api.basicAuth: false`). `/api/CMS_KQLRequest` forwards whatever query the browser sends, so turning on auth in the CMS would not restrict what can be read through this proxy.
 - `composable/` (singular) and `shared/` are not auto-imported. Import from them explicitly, for example `~/composable/cms_api` and `~/shared/date_formatter`.
 - Global styles live in `assets/_main.scss`: the `--app-color--*` variables, the `.app-button*` classes and the Jungka font. Components use scoped SCSS with BEM-style `v-<component>__<element>` class names.
 
